@@ -57,6 +57,8 @@ export const COMPONENT_OVERLAY_REF = new InjectionToken(
     'COMPONENT_OVERLAY_REF'
 );
 
+type ActivePlayerChannel = Channel & { isRtspRelay: boolean };
+
 @Component({
     imports: [
         AsyncPipe,
@@ -77,8 +79,6 @@ export const COMPONENT_OVERLAY_REF = new InjectionToken(
     templateUrl: './video-player.component.html',
     styleUrl: './video-player.component.scss',
 })
-type ActivePlayerChannel = Channel & { isRtspRelay: boolean };
-
 export class VideoPlayerComponent implements OnInit, OnDestroy {
     /** Active selected channel */
     activeChannel$ = this.store
