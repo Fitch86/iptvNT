@@ -88,6 +88,7 @@ export class MpegtsPlayerComponent implements OnInit, OnChanges, OnDestroy {
                     enableWorkerForMSE: false,
                     enableStashBuffer: true,
                     stashInitialSize: 256 * 1024,
+                    lazyLoad: false,
                 }
             );
 
