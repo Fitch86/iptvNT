@@ -77,25 +77,24 @@ export const COMPONENT_OVERLAY_REF = new InjectionToken(
     templateUrl: './video-player.component.html',
     styleUrl: './video-player.component.scss',
 })
+type ActivePlayerChannel = Channel & { isRtspRelay: boolean };
+
 export class VideoPlayerComponent implements OnInit, OnDestroy {
     /** Active selected channel */
     activeChannel$ = this.store
         .select(selectActive)
         .pipe(
-            filter((channel) => Boolean(channel?.url)),
-            map((channel) => {
-                if (channel) {
-                    // Transform channel URL to use proxy
-                    const isRtspRelay = this.videoProxyService.usesRtspRelay(
-                        channel.url
-                    );
-                    const proxiedUrl = this.videoProxyService.getProxiedVideoUrl(
-                        channel.url,
-                        channel.http?.['user-agent']
-                    );
-                    return { ...channel, url: proxiedUrl, isRtspRelay };
-                }
-                return channel;
+            filter((channel): channel is Channel => Boolean(channel?.url)),
+            map((channel): ActivePlayerChannel => {
+                // Transform channel URL to use proxy and mark RTSP relay sources.
+                const isRtspRelay = this.videoProxyService.usesRtspRelay(
+                    channel.url
+                );
+                const proxiedUrl = this.videoProxyService.getProxiedVideoUrl(
+                    channel.url,
+                    channel.http?.['user-agent']
+                );
+                return { ...channel, url: proxiedUrl, isRtspRelay };
             })
         );
 
