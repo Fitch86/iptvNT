@@ -1,0 +1,29 @@
+.mpegts-player-container {
+    width: 100%;
+    position: relative;
+}
+
+.mpegts-video {
+    display: block;
+    width: 100%;
+    height: calc(100vh - 60px);
+    background: #000;
+}
+
+.mpegts-player-error {
+    position: absolute;
+    right: 12px;
+    bottom: 56px;
+    left: 12px;
+    margin: 0;
+    padding: 8px 12px;
+    color: #fff;
+    background: rgba(160, 0, 0, 0.85);
+    font-size: 13px;
+}
+
+@media only screen and (max-width: 599px) {
+    .mpegts-video {
+        height: calc(50vh - 60px);
+    }
+}
