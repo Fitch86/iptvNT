@@ -71,6 +71,13 @@ export class VideoProxyService {
     }
 
     /**
+     * True when an RTSP source will be routed through the configured HTTP relay.
+     */
+    usesRtspRelay(url: string): boolean {
+        return this.isRtspUrl(url) && Boolean(this.configService.rtspRelayUrl.trim());
+    }
+
+    /**
      * Check if URL is an RTSP stream
      */
     private isRtspUrl(url: string): boolean {
