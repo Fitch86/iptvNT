@@ -75,7 +75,7 @@ export class MpegtsPlayerComponent implements OnInit, OnChanges, OnDestroy {
         video.volume = this.volume;
 
         try {
-            this.player = mpegts.createPlayer(
+            const player = mpegts.createPlayer(
                 {
                     type: 'mpegts',
                     isLive: true,
@@ -88,11 +88,11 @@ export class MpegtsPlayerComponent implements OnInit, OnChanges, OnDestroy {
                     enableWorkerForMSE: false,
                     enableStashBuffer: true,
                     stashInitialSize: 256 * 1024,
-                    liveBufferLatencyChasing: true,
                 }
             );
 
-            this.player.on(
+            this.player = player;
+            player.on(
                 mpegts.Events.ERROR,
                 (errorType, errorDetail, errorInfo) => {
                     console.error(
@@ -105,9 +105,9 @@ export class MpegtsPlayerComponent implements OnInit, OnChanges, OnDestroy {
                 }
             );
 
-            this.player.attachMediaElement(video);
-            this.player.load();
-            Promise.resolve(this.player.play()).catch((error: unknown) => {
+            player.attachMediaElement(video);
+            player.load();
+            Promise.resolve(player.play()).catch((error: unknown) => {
                 console.warn('MPEG-TS autoplay was not started:', error);
             });
         } catch (error) {
