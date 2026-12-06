@@ -43,6 +43,7 @@ import { AudioPlayerComponent } from '../audio-player/audio-player.component';
 import { DPlayerComponent } from '../d-player/d-player.component';
 import { EpgListComponent } from '../epg-list/epg-list.component';
 import { HtmlVideoPlayerComponent } from '../html-video-player/html-video-player.component';
+import { MpegtsPlayerComponent } from '../mpegts-player/mpegts-player.component';
 import { InfoOverlayComponent } from '../info-overlay/info-overlay.component';
 import { MultiEpgContainerComponent } from '../multi-epg/multi-epg-container.component';
 import { VjsPlayerComponent } from '../vjs-player/vjs-player.component';
@@ -64,6 +65,7 @@ export const COMPONENT_OVERLAY_REF = new InjectionToken(
         CommonModule,
         EpgListComponent,
         HtmlVideoPlayerComponent,
+        MpegtsPlayerComponent,
         MatSidenavModule,
         RouterLink,
         SidebarComponent,
@@ -84,11 +86,14 @@ export class VideoPlayerComponent implements OnInit, OnDestroy {
             map((channel) => {
                 if (channel) {
                     // Transform channel URL to use proxy
+                    const isRtspRelay = this.videoProxyService.usesRtspRelay(
+                        channel.url
+                    );
                     const proxiedUrl = this.videoProxyService.getProxiedVideoUrl(
                         channel.url,
                         channel.http?.['user-agent']
                     );
-                    return { ...channel, url: proxiedUrl };
+                    return { ...channel, url: proxiedUrl, isRtspRelay };
                 }
                 return channel;
             })
