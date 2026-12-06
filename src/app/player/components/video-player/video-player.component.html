@@ -25,9 +25,16 @@
                 [icon]="activeChannel?.tvg?.logo"
             />
             <ng-template #videoPlayer>
+                <!-- RTSP relay streams are raw MPEG-TS, not HLS playlists. -->
+                <app-mpegts-player
+                    *ngIf="activeChannel.isRtspRelay"
+                    [url]="activeChannel.url"
+                    [volume]="volume"
+                />
+
                 <!-- video.js player -->
                 <app-vjs-player
-                    *ngIf="playerSettings.player === 'videojs'"
+                    *ngIf="!activeChannel.isRtspRelay && playerSettings.player === 'videojs'"
                     [options]="{
                         sources: [
                             {
@@ -44,7 +51,7 @@
 
                 <!-- default html player component -->
                 <app-html-video-player
-                    *ngIf="playerSettings.player === 'html5'"
+                    *ngIf="!activeChannel.isRtspRelay && playerSettings.player === 'html5'"
                     [channel]="activeChannel"
                     [volume]="volume"
                     [showCaptions]="playerSettings.showCaptions"
@@ -52,7 +59,7 @@
 
                 <!-- Add DPlayer component -->
                 <app-d-player
-                    *ngIf="playerSettings.player === 'dplayer'"
+                    *ngIf="!activeChannel.isRtspRelay && playerSettings.player === 'dplayer'"
                     [channel]="activeChannel"
                     [volume]="volume"
                     [showCaptions]="playerSettings.showCaptions"
@@ -60,7 +67,7 @@
 
                 <!-- Add ArtPlayer component -->
                 <app-art-player
-                    *ngIf="playerSettings.player === 'artplayer'"
+                    *ngIf="!activeChannel.isRtspRelay && playerSettings.player === 'artplayer'"
                     [channel]="activeChannel"
                     [volume]="volume"
                     [showCaptions]="playerSettings.showCaptions"
@@ -68,7 +75,7 @@
 
                 <div
                     class="custom-player"
-                    *ngIf="playerSettings.player === 'mpv'"
+                    *ngIf="!activeChannel.isRtspRelay && playerSettings.player === 'mpv'"
                 >
                     <img src="./assets/images/custom-player.png" />
                     <p>
@@ -87,7 +94,7 @@
                 </div>
                 <div
                     class="custom-player"
-                    *ngIf="playerSettings.player === 'vlc'"
+                    *ngIf="!activeChannel.isRtspRelay && playerSettings.player === 'vlc'"
                 >
                     <img src="./assets/images/custom-player.png" />
                     <p>
