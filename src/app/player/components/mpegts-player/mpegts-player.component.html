@@ -1,0 +1,12 @@
+<div class="mpegts-player-container">
+    <video
+        #videoPlayer
+        class="mpegts-video"
+        autoplay
+        controls
+        playsinline
+    ></video>
+    <p *ngIf="errorMessage" class="mpegts-player-error">
+        {{ errorMessage }}
+    </p>
+</div>
