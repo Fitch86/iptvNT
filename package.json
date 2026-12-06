@@ -68,7 +68,8 @@
     "video.js": "7.20.3",
     "videojs-contrib-quality-levels": "2.2.0",
     "videojs-hls-quality-selector": "1.1.4",
-    "zone.js": "~0.15.0"
+    "zone.js": "~0.15.0",
+    "mpegts.js": "1.8.2"
   },
   "devDependencies": {
     "@angular-eslint/builder": "19.2.0",
