@@ -7,6 +7,7 @@ import { AppConfig } from '../../environments/environment';
 export class ConfigService {
   private config: any = {};
   private readonly BACKEND_URL_KEY = 'iptvnt_backend_url';
+  private readonly RTSP_RELAY_URL_KEY = 'iptvnt_rtsp_relay_url';
 
   constructor(private http: HttpClient) {}
 
@@ -75,6 +76,27 @@ export class ConfigService {
     localStorage.removeItem(this.BACKEND_URL_KEY);
     // Reload config to get fallback value
     await this.refreshConfig();
+  }
+
+  get rtspRelayUrl(): string {
+    return this.getLocalRtspRelayUrl();
+  }
+
+  async setLocalRtspRelayUrl(url: string): Promise<void> {
+    const value = (url || '').trim();
+    if (value) {
+      localStorage.setItem(this.RTSP_RELAY_URL_KEY, value);
+    } else {
+      localStorage.removeItem(this.RTSP_RELAY_URL_KEY);
+    }
+  }
+
+  getLocalRtspRelayUrl(): string {
+    return localStorage.getItem(this.RTSP_RELAY_URL_KEY) || '';
+  }
+
+  async clearLocalRtspRelayUrl(): Promise<void> {
+    localStorage.removeItem(this.RTSP_RELAY_URL_KEY);
   }
 
   private getDefaultBackendUrl(): string {

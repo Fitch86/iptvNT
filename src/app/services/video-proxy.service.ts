@@ -25,6 +25,26 @@ export class VideoProxyService {
             return originalUrl;
         }
 
+        // RTSP streams must first pass through the configured HTTP relay.
+        // The proxy backend intentionally accepts HTTP/HTTPS upstreams only.
+        if (this.isRtspUrl(originalUrl)) {
+            const relayBaseUrl = this.configService.rtspRelayUrl;
+            if (relayBaseUrl) {
+                try {
+                    const relayUrl = new URL(relayBaseUrl);
+                    if (relayUrl.protocol !== 'http:' && relayUrl.protocol !== 'https:') {
+                        console.warn('RTSP relay URL must use HTTP or HTTPS:', relayBaseUrl);
+                        return originalUrl;
+                    }
+                    relayUrl.searchParams.set('url', originalUrl);
+                    originalUrl = relayUrl.toString();
+                } catch {
+                    console.warn('Invalid RTSP relay URL:', relayBaseUrl);
+                    return originalUrl;
+                }
+            }
+        }
+
         const params = new URLSearchParams({ url: originalUrl });
         if (userAgent) {
             params.append('ua', userAgent);
@@ -48,6 +68,13 @@ export class VideoProxyService {
         
         
         return proxiedUrl;
+    }
+
+    /**
+     * Check if URL is an RTSP stream
+     */
+    private isRtspUrl(url: string): boolean {
+        return url.trim().toLowerCase().startsWith('rtsp://');
     }
 
     /**

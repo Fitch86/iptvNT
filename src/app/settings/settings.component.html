@@ -194,6 +194,36 @@
         <mat-divider />
         <div class="row">
             <div class="column">
+                {{ 'SETTINGS.RTSP_RELAY_URL_LABEL' | translate }}
+                <p>{{ 'SETTINGS.RTSP_RELAY_URL_DESCRIPTION' | translate }}</p>
+            </div>
+            <div class="column">
+                <mat-form-field appearance="outline">
+                    <mat-label>{{ 'SETTINGS.RTSP_RELAY_URL_PLACEHOLDER' | translate }}</mat-label>
+                    <input
+                        matInput
+                        formControlName="rtspRelayUrl"
+                        placeholder="http://192.168.1.1:4023/stream"
+                        data-test-id="rtsp-relay-url-input"
+                    />
+                    <button
+                        mat-icon-button
+                        matSuffix
+                        type="button"
+                        (click)="clearRtspRelayUrl()"
+                        [attr.aria-label]="'SETTINGS.CLEAR_RTSP_RELAY_URL' | translate"
+                        matTooltip="{{ 'SETTINGS.CLEAR_RTSP_RELAY_URL' | translate }}"
+                        [style.display]="settingsForm.get('rtspRelayUrl')?.value ? 'block' : 'none'"
+                    >
+                        <mat-icon>clear</mat-icon>
+                    </button>
+                    <mat-hint>{{ 'SETTINGS.RTSP_RELAY_URL_HINT' | translate }}</mat-hint>
+                </mat-form-field>
+            </div>
+        </div>
+        <mat-divider />
+        <div class="row">
+            <div class="column">
                 {{ 'SETTINGS.SHOW_CAPTIONS' | translate }}
                 <p>{{ 'SETTINGS.SHOW_CAPTIONS_DESCRIPTION' | translate }}</p>
             </div>

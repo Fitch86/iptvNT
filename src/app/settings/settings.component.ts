@@ -144,6 +144,7 @@ export class SettingsComponent implements OnInit {
         remoteControl: false,
         remoteControlPort: 3000,
         backendUrl: [''],
+        rtspRelayUrl: [''],
     });
 
     /** Form array with epg sources */
@@ -191,7 +192,10 @@ export class SettingsComponent implements OnInit {
 
         // Set current backend URL from ConfigService
         const localBackendUrl = this.configService.getLocalBackendUrl();
-        this.settingsForm.patchValue({ backendUrl: localBackendUrl || '' });
+        this.settingsForm.patchValue({
+            backendUrl: localBackendUrl || '',
+            rtspRelayUrl: this.configService.getLocalRtspRelayUrl(),
+        });
 
         // Mark form as pristine after loading saved values
         this.settingsForm.markAsPristine();
@@ -272,6 +276,9 @@ export class SettingsComponent implements OnInit {
         // Save backend URL to localStorage first
         const backendUrl = this.settingsForm.value.backendUrl;
         await this.configService.setLocalBackendUrl(backendUrl);
+        await this.configService.setLocalRtspRelayUrl(
+            this.settingsForm.value.rtspRelayUrl || ''
+        );
 
         await this.settingsStore.updateSettings(this.settingsForm.value);
         this.applyChangedSettings();
@@ -355,6 +362,14 @@ export class SettingsComponent implements OnInit {
     async clearBackendUrl(): Promise<void> {
         this.settingsForm.patchValue({ backendUrl: '' });
         await this.configService.clearLocalBackendUrl();
+    }
+
+    /**
+     * Clears the RTSP relay URL setting
+     */
+    async clearRtspRelayUrl(): Promise<void> {
+        this.settingsForm.patchValue({ rtspRelayUrl: '' });
+        await this.configService.clearLocalRtspRelayUrl();
     }
 
     /**
